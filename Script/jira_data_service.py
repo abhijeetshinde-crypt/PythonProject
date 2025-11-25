@@ -1,6 +1,8 @@
 # Script/jira_data_service.py
 
-from Utility.logging_config import setup_logger  # Import from Utility
+
+from Utility.logging_config import setup_logger
+
 
 logger = setup_logger(__name__)
 
@@ -34,14 +36,14 @@ class JiraDataService:
             description = issue.fields.description
 
             # Use the dynamically discovered/passed AC field ID
-            acceptance_criteria = getattr(issue.fields, ac_field_id, "AC field not found/empty.")
+            #acceptance_criteria = getattr(issue.fields, ac_field_id, "AC field not found/empty.")
 
             logger.info(f"Successfully retrieved issue details for {issue_key}. AC Field ID used: {ac_field_id}")
 
             return {
                 "summary": summary,
                 "description": description,
-                "acceptance_criteria": acceptance_criteria
+                #"acceptance_criteria": acceptance_criteria
             }
 
         except Exception as e:

@@ -1,6 +1,6 @@
 # Script/jira_client.py
 
-from jira import JIRA, JIRAError
+from jira import JIRA
 
 from Script.config_handler import Configuration
 from Utility.logging_config import setup_logger

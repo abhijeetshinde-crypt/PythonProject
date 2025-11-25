@@ -10,7 +10,7 @@ logger = setup_logger(__name__)
 
 # --- CONFIGURATION VARIABLES ---
 # 1. Use an issue that is confirmed to have Acceptance Criteria filled out.
-TARGET_ISSUE_KEY = 'PROJ-123'
+TARGET_ISSUE_KEY = 'DSRE-789'
 # 2. Define the keyword used in the AC field name in Jira for automated discovery.
 AC_FIELD_KEYWORD = 'Acceptance Criteria'
 
@@ -30,14 +30,14 @@ def main():
 
     # --- 1. Automated Discovery of AC Field ID ---
     logger.info(f"Starting Automated Field ID Discovery for keyword: {AC_FIELD_KEYWORD}")
-    AC_FIELD_ID = jira_service.discover_custom_field_id(TARGET_ISSUE_KEY, AC_FIELD_KEYWORD)
+    #AC_FIELD_ID = jira_service.discover_custom_field_id(TARGET_ISSUE_KEY, AC_FIELD_KEYWORD)
 
-    if not AC_FIELD_ID:
-        logger.error("Fatal: Could not determine Acceptance Criteria field ID. Cannot proceed.")
-        sys.exit(1)
+    # if not AC_FIELD_ID:
+    #     logger.error("Fatal: Could not determine Acceptance Criteria field ID. Cannot proceed.")
+    #     sys.exit(1)
 
     # --- 2. Process and Display Data ---
-
+    AC_FIELD_ID=None
     process_and_display_issue_details(jira_service, TARGET_ISSUE_KEY, AC_FIELD_ID)
 
     logger.info("Script Finished Successfully.")
