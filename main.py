@@ -36,8 +36,8 @@ def main():
         sys.exit(1)
 
     # 3. AUTOMATED DISCOVERY (Performed once with the first issue key)
-    first_issue_key = target_issues[0]
-    logger.info(f"Starting Automated Field ID Discovery using sample issue: {first_issue_key}")
+    # first_issue_key = target_issues[0]
+    # logger.info(f"Starting Automated Field ID Discovery using sample issue: {first_issue_key}")
     #AC_FIELD_ID = jira_service.discover_custom_field_id(first_issue_key, AC_FIELD_KEYWORD)
 
     # if not AC_FIELD_ID:
